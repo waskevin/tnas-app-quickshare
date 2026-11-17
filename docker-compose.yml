@@ -1,9 +1,6 @@
 services:
   quickshare:
-    image: 
-hexxa/quickshare
-:
-v0.11.4
+    image: hexxa/quickshare:v0.11.4
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
