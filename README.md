@@ -7,7 +7,7 @@ TOS 应用仓库说明：QuickShare 的容器化部署与应用中心打包准�
 QuickShare 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://ihexxa.github.io/quickshare.site/
-- Docker 镜像：hexxa/quickshare:v0.11.4
+- Docker 镜像：hexxa/quickshare@sha256:9da35e06
 - 项目仓库：https://github.com/waskevin/tnas-app-quickshare
 
 ## 双架构支持
@@ -17,12 +17,12 @@ QuickShare 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 v0.11.4，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像按内容摘要固定为 sha256-9da35e06，不使用 latest。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name quickshare --restart unless-stopped -e TZ=Asia/Shanghai hexxa/quickshare:v0.11.4
+docker run -d --name quickshare --restart unless-stopped -e TZ=Asia/Shanghai hexxa/quickshare@sha256:9da35e06
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。

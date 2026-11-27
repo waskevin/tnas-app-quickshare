@@ -1,8 +1,8 @@
 {
   "name": "QuickShare",
   "source": "https://ihexxa.github.io/quickshare.site/",
-  "docker_image": "hexxa/quickshare:v0.11.4",
-  "version": "v0.11.4",
+  "docker_image": "hexxa/quickshare@sha256:9da35e06cdd0de5fef48f27a4f156e9dda4ad4fc39ad0ed82bf787078f406a5a",
+  "version": "sha256-9da35e06",
   "repository": "https://github.com/waskevin/tnas-app-quickshare",
   "architectures": [
     "linux/amd64",
