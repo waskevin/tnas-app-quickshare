@@ -8,6 +8,6 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "QuickShare container application prepared for TerraMaster TOS",
+  "description": "QuickShare self-hosted file sharing service with browser upload/download, resumable transfers, multi-user roles, quotas, sharing links, and persistent storage",
   "submission_status": "not_submitted"
 }

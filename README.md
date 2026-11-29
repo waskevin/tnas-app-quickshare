@@ -4,7 +4,7 @@ TOS 应用仓库说明：QuickShare 的容器化部署与应用中心打包准�
 
 ## 应用简介
 
-QuickShare 是一个可在自有 NAS 上运行的容器应用。
+QuickShare 是一个自托管文件分享服务，支持浏览器上传下载、断点续传、多用户角色、配额和分享目录。
 
 - 上游项目：https://ihexxa.github.io/quickshare.site/
 - Docker 镜像：hexxa/quickshare@sha256:9da35e06
@@ -22,14 +22,15 @@ QuickShare 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name quickshare --restart unless-stopped -e TZ=Asia/Shanghai hexxa/quickshare@sha256:9da35e06
+docker compose up -d
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- WebUI 由容器 8686 提供，TOS 入口映射为宿主 10594→8686；首次登录凭据由 `DEFAULTADMIN`/`DEFAULTADMINPWD` 设置，部署后必须修改。
+- `./root:/quickshare/root` 持久化 QuickShare 文件和目录。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -45,6 +46,7 @@ docker run -d --name quickshare --restart unless-stopped -e TZ=Asia/Shanghai hex
 
 - 上游：https://ihexxa.github.io/quickshare.site/
 - 镜像：https://hub.docker.com/r/hexxa/quickshare
+- 官方 Docker 示例：https://github.com/ihexxa/quickshare
 
 
 ## 仓库文件

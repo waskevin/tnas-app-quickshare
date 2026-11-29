@@ -4,3 +4,9 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      DEFAULTADMIN: admin
+      DEFAULTADMINPWD: change-me-before-production
+    ports:
+      - "10594:8686"
+    volumes:
+      - ./root:/quickshare/root
